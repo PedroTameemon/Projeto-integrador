@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Monitoramento</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+</head>
+<body>
+<header class="header">
+    <h1>📊 Painel de Monitoramento</h1>
+    <button id="themeToggle">🌙</button>
+</header>
+
+<main class="dashboard">
+    <div class="metric-card">
+        <h2>Uso de CPU (%)</h2>
+        <canvas id="cpuChart"></canvas>
+        <p class="metric-value" id="cpuValue">--%</p>
+    </div>
+
+    <div class="metric-card">
+        <h2>Memória (MB)</h2>
+        <canvas id="memoryChart"></canvas>
+        <p class="metric-value" id="memoryValue">-- MB</p>
+    </div>
+
+    <div class="metric-card">
+        <h2>Temperatura (°C)</h2>
+        <canvas id="tempChart"></canvas>
+        <p class="metric-value" id="tempValue">-- °C</p>
+    </div>
+</main>
+
+<footer>
+    <p>Atualizado automaticamente a cada coleta</p>
+</footer>
+
+<script src="metrics.js"></script>
+</body>
+</html>

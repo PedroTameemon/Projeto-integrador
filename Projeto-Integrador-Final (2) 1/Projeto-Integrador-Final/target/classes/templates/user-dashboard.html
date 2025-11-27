@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="h-full bg-gray-900">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Serviços</title>
+
+    <!--Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 2. Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- 3. SockJS e STOMP para WebSocket (Conexão com seu backend Spring) -->
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.6.1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+
+    <!-- 4. Lucide Icons para ícones (Corrigido) -->
+    <!-- O 'lucide-react' é para projetos React. Esta página usa HTML puro. -->
+    <!-- Usamos a versão 'umd' (Universal Module Definition) que cria o objeto global 'lucide' -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="h-full flex font-sans">
+<nav class="w-64 flex-shrink-0 bg-gray-800 p-6 flex flex-col justify-between">
+    <div>
+        <div class="flex items-center space-x-3 mb-10">
+            <svg class="w-10 h-10 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <h1 class="text-xl font-bold text-white">Empresa XYZ</h1>
+        </div>
+
+        <ul class="space-y-2">
+            <li><a href="#" class="nav-link flex items-center space-x-3 text-gray-300 hover:bg-gray-700 hover:text-white p-3 rounded-lg" data-page="home">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Início</span>
+            </a></li>
+            <li><a href="#" class="nav-link flex items-center space-x-3 text-gray-300 hover:bg-gray-700 hover:text-white p-3 rounded-lg" data-page="monitoramento">
+                <i data-lucide="bar-chart-3"></i>
+                <span>Monitoramento</span>
+            </a></li>
+            <li><a href="#" class="nav-link flex items-center space-x-3 text-gray-300 hover:bg-gray-700 hover:text-white p-3 rounded-lg" data-page="servidores">
+                <i data-lucide="server"></i>
+                <span>Meus Servidores</span>
+            </a></li>
+            <li><a href="#" class="nav-link flex items-center space-x-3 text-gray-300 hover:bg-gray-700 hover:text-white p-3 rounded-lg" data-page="seguranca">
+                <i data-lucide="shield"></i>
+                <span>Segurança</span>
+            </a></li>
+            <li><a href="#" class="nav-link flex items-center space-x-3 text-gray-300 hover:bg-gray-700 hover:text-white p-3 rounded-lg" data-page="backup">
+                <i data-lucide="database-backup"></i>
+                <span>Backup</span>
+            </a></li>
+            <!-- NOVOS SERVIÇOS ADICIONADOS ABAIXO -->
+            <li><a href="#" class="nav-link flex items-center space-x-3 text-gray-300 hover:bg-gray-700 hover:text-white p-3 rounded-lg" data-page="suporte">
+                <i data-lucide="life-buoy"></i>
+                <span>Suporte Técnico</span>
+            </a></li>
+            <li><a href="#" class="nav-link flex items-center space-x-3 text-gray-300 hover:bg-gray-700 hover:text-white p-3 rounded-lg" data-page="logs">
+                <i data-lucide="clipboard-list"></i>
+                <span>Logs de Auditoria</span>
+            </a></li>
+            <li><a href="#" class="nav-link flex items-center space-x-3 text-gray-300 hover:bg-gray-700 hover:text-white p-3 rounded-lg" data-page="conhecimento">
+                <i data-lucide="book-open"></i>
+                <span>Base de Conhecimento</span>
+            </a></li>
+        </ul>
+    </div>
+
+    <div class="border-t border-gray-700 pt-4">
+        <a href="/logout" class="flex items-center space-x-3 text-gray-400 hover:bg-gray-700 hover:text-red-400 p-3 rounded-lg">
+            <i data-lucide="log-out"></i>
+            <span>Sair</span>
+        </a>
+    </div>
+</nav>
+<main id="content-area" class="flex-1 bg-gray-900 p-10 overflow-auto">
+    <section id="home" class="content-section active">
+        <h2 class="text-3xl font-semibold text-white mb-8">Portal de Serviços</h2>
+        <p class="text-gray-400 mb-6">Bem-vindo ao portal de gerenciamento e monitoramento da Empresa XYZ. Selecione um serviço abaixo ou no menu lateral.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <a href="#" class="nav-link card" data-page="monitoramento">
+                <i data-lucide="bar-chart-3" class="text-indigo-400 mb-3"></i>
+                <h3 class="text-xl font-semibold text-white mb-2">Monitoramento</h3>
+                <p class="text-gray-400">Veja métricas de performance em tempo real.</p>
+            </a>
+            <a href="#" class="nav-link card" data-page="servidores">
+                <i data-lucide="server" class="text-indigo-400 mb-3"></i>
+                <h3 class="text-xl font-semibold text-white mb-2">Gerenciar Servidores</h3>
+                <p class="text-gray-400">Liste e veja o status dos seus servidores.</p>
+            </a>
+            <a href="#" class="nav-link card" data-page="seguranca">
+                <i data-lucide="shield" class="text-indigo-400 mb-3"></i>
+                <h3 class="text-xl font-semibold text-white mb-2">Segurança</h3>
+                <p class="text-gray-400">Análise de vulnerabilidades e logs.</p>
+            </a>
+            <a href="#" class="nav-link card" data-page="backup">
+                <i data-lucide="database-backup" class="text-indigo-400 mb-3"></i>
+                <h3 class="text-xl font-semibold text-white mb-2">Backup</h3>
+                <p class="text-gray-400">Consulte o status dos seus backups.</p>
+            </a>
+            <a href="#" class="nav-link card" data-page="suporte">
+                <i data-lucide="life-buoy" class="text-indigo-400 mb-3"></i>
+                <h3 class="text-xl font-semibold text-white mb-2">Suporte Técnico</h3>
+                <p class="text-gray-400">Abra e acompanhe seus chamados.</p>
+            </a>
+            <a href="#" class="nav-link card" data-page="logs">
+                <i data-lucide="clipboard-list" class="text-indigo-400 mb-3"></i>
+                <h3 class="text-xl font-semibold text-white mb-2">Logs de Auditoria</h3>
+                <p class="text-gray-400">Veja eventos de segurança recentes.</p>
+            </a>
+            <a href="#" class="nav-link card" data-page="conhecimento">
+                <i data-lucide="book-open" class="text-indigo-400 mb-3"></i>
+                <h3 class="text-xl font-semibold text-white mb-2">Base de Conhecimento</h3>
+                <p class="text-gray-400">Tutoriais e guias de ajuda.</p>
+            </a>
+        </div>
+    </section>
+    <section id="monitoramento" class="content-section">
+        <h2 class="text-3xl font-semibold text-white mb-6">Monitoramento em Tempo Real</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-gray-800 p-6 rounded-xl">
+                <h4 class="text-gray-400 font-medium">Status da Conexão</h4>
+                <p id="connection-status" class="text-2xl font-bold text-red-500">Desconectado</p>
+            </div>
+            <div class="bg-gray-800 p-6 rounded-xl">
+                <h4 class="text-gray-400 font-medium">Uso de CPU Atual</h4>
+                <p id="cpu-usage" class="text-2xl font-bold text-indigo-400">-- %</p>
+            </div>
+            <div class="bg-gray-800 p-6 rounded-xl">
+                <h4 class="text-gray-400 font-medium">Uso de Memória Atual</h4>
+                <p id="mem-usage" class="text-2xl font-bold text-teal-400">-- %</p>
+            </div>
+        </div>
+
+        <div class="bg-gray-800 p-6 rounded-xl mt-6">
+            <h3 class="text-white text-xl font-semibold mb-4">Uso de CPU ao Longo do Tempo</h3>
+            <canvas id="cpuChart" height="100"></canvas>
+        </div>
+    </section>
+    <section id="servidores" class="content-section">
+        <h2 class="text-3xl font-semibold text-white mb-6">Gerenciamento de Servidores</h2>
+        <div class="bg-gray-800 rounded-xl overflow-hidden">
+            <table class="min-w-full text-left text-gray-300">
+                <thead class="bg-gray-700 text-gray-100 uppercase text-sm">
+                <tr>
+                    <th class="p-4">Nome</th>
+                    <th class="p-4">Endereço IP</th>
+                    <th class="p-4">Localização</th>
+                    <th class="p-4">Status</th>
+                </tr>
+                </thead>
+                <tbody id="server-list-body" class="divide-y divide-gray-700">
+                <tr>
+                    <td colspan="4" class="p-4 text-center text-gray-400">Carregando servidores...</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section id="seguranca" class="content-section">
+        <h2 class="text-3xl font-semibold text-white mb-6">Segurança da Informação</h2>
+        <div class="bg-gray-800 p-8 rounded-xl">
+            <h3 class="text-xl font-semibold text-white mb-4">Relatório de Vulnerabilidades</h3>
+            <p class="text-gray-400 mb-6">Aqui você pode listar as vulnerabilidades encontradas pela sua API (ex: `/api/user/vulnerabilidades`).</p>
+            <ul class="space-y-3 text-gray-300">
+                <li class="flex items-center"><i data-lucide="alert-triangle" class="text-red-500 mr-3"></i> Vulnerabilidade Crítica - CVE-2025-1234 (Servidor: prod-db-01)</li>
+                <li class="flex items-center"><i data-lucide="shield-alert" class="text-yellow-500 mr-3"></i> Vulnerabilidade Alta - CVE-2025-5678 (Servidor: web-app-02)</li>
+                <li class="flex items-center"><i data-lucide="shield-check" class="text-green-500 mr-3"></i> Nenhum alerta para "servidor-files-01"</li>
+            </ul>
+        </div>
+    </section>
+    <section id="backup" class="content-section">
+        <h2 class="text-3xl font-semibold text-white mb-6">Backup e Recuperação</h2>
+        <div class="bg-gray-800 p-8 rounded-xl">
+            <h3 class="text-xl font-semibold text-white mb-4">Status dos Backups</h3>
+            <p class="text-gray-400">Esta página demonstrará o status dos seus backups. Para o seu público, explique aqui a importância do RPO (Recovery Point Objective) e RTO (Recovery Time Objective) que sua solução oferece.</p>
+            <p class="text-gray-400 mt-4">Exemplo: "Nossa solução garante RPO de 15 minutos e RTO de 1 hora."</p>
+        </div>
+    </section>
+    <section id="suporte" class="content-section">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-semibold text-white">Meus Chamados de Suporte</h2>
+            <button class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2 px-4 rounded-lg flex items-center space-x-2">
+                <i data-lucide="plus"></i>
+                <span>Abrir Novo Chamado</span>
+            </button>
+        </div>
+        <div class="bg-gray-800 rounded-xl overflow-hidden">
+            <table class="min-w-full text-left text-gray-300">
+                <thead class="bg-gray-700 text-gray-100 uppercase text-sm">
+                <tr>
+                    <th class="p-4">Ticket</th>
+                    <th class="p-4">Assunto</th>
+                    <th class="p-4">Data Abertura</th>
+                    <th class="p-4">Status</th>
+                </tr>
+                </thead>
+                <tbody id="chamados-list-body" class="divide-y divide-gray-700">
+                <!-- O JS irá preencher esta tabela -->
+                <tr>
+                    <td colspan="4" class="p-4 text-center text-gray-400">Carregando chamados...</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section id="logs" class="content-section">
+        <h2 class="text-3xl font-semibold text-white mb-6">Logs de Auditoria</h2>
+        <div class="bg-gray-800 rounded-xl overflow-hidden">
+            <table class="min-w-full text-left text-gray-300">
+                <thead class="bg-gray-700 text-gray-100 uppercase text-sm">
+                <tr>
+                    <th class="p-4">Data/Hora</th>
+                    <th class="p-4">Usuário</th>
+                    <th class="p-4">Ação</th>
+                    <th class="p-4">IP de Origem</th>
+                </tr>
+                </thead>
+                <tbody id="logs-list-body" class="divide-y divide-gray-700">
+                <tr>
+                    <td colspan="4" class="p-4 text-center text-gray-400">Carregando logs...</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section id="conhecimento" class="content-section">
+        <h2 class="text-3xl font-semibold text-white mb-6">Base de Conhecimento</h2>
+        <div class="bg-gray-800 p-8 rounded-xl">
+            <h3 class="text-xl font-semibold text-white mb-4">Artigos Populares</h3>
+            <ul class="space-y-4 text-indigo-300">
+                <li><a href="#" class="hover:underline flex items-center"><i data-lucide="external-link" class="mr-2 h-4 w-4"></i> Como configurar a VPN da empresa no Windows 11</a></li>
+                <li><a href="#" class="hover:underline flex items-center"><i data-lucide="external-link" class="mr-2 h-4 w-4"></i> Política de troca de senha - Novas regras 2025</a></li>
+                <li><a href="#" class="hover:underline flex items-center"><i data-lucide="external-link" class="mr-2 h-4 w-4"></i> Como configurar impressora de rede</a></li>
+                <li><a href="#" class="hover:underline flex items-center"><i data-lucide="external-link" class="mr-2 h-4 w-4"></i> Solicitando acesso a pastas compartilhadas</a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+<script>
+    lucide.createIcons();
+</script>
+<script>
+    let cpuChartInstance = null;
+    let stompClient = null;
+
+    function handleNavigation(pageId) {
+        document.querySelectorAll('.content-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        const newPage = document.getElementById(pageId);
+        if (newPage) {
+            newPage.classList.add('active');
+        }
+        if (pageId === 'monitoramento') {
+            initializeChart();
+            connectWebSocket();
+        } else if (stompClient) {
+            stompClient.disconnect(() => {
+                console.log('Desconectado do WebSocket.');
+                updateConnectionStatus('Desconectado', false);
+            });
+        }
+        if (pageId === 'servidores') {
+            loadServidores();
+        }
+        if (pageId === 'suporte') {
+            loadChamados();
+        }
+        if (pageId === 'logs') {
+            loadLogs();
+        }
+    }
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault(); // Impede o link de recarregar a página
+            const pageId = e.currentTarget.getAttribute('data-page');
+            handleNavigation(pageId);
+        });
+    });
+    function updateConnectionStatus(message, isConnected) {
+        const statusEl = document.getElementById('connection-status');
+        statusEl.textContent = message;
+        statusEl.className = isConnected ? 'text-2xl font-bold text-green-500' : 'text-2xl font-bold text-red-500';
+    }
+
+    function connectWebSocket() {
+        if (stompClient && stompClient.connected) {
+            console.log('Já está conectado.');
+            return;
+        }
+
+        const socket = new SockJS('/ws'); // Endpoint do seu WebSocketConfig
+        stompClient = Stomp.over(socket);
+
+        stompClient.connect({}, (frame) => {
+            console.log('Conectado: ' + frame);
+            updateConnectionStatus('Conectado', true);
+            stompClient.subscribe('/topic/metrics/local', (message) => {
+                const metrics = JSON.parse(message.body);
+                updateDashboard(metrics);
+            });
+        }, (error) => {
+            console.error('Erro ao conectar', error);
+            updateConnectionStatus('Erro de Conexão', false);
+            setTimeout(connectWebSocket, 5000); // Tenta reconectar em 5s
+        });
+    }
+
+    function updateDashboard(metrics) {
+        if (metrics.cpuUsage) {
+            const cpuPercent = (metrics.cpuUsage * 100).toFixed(1);
+            document.getElementById('cpu-usage').textContent = `${cpuPercent} %`;
+            addDataToChart(cpuChartInstance, new Date(), cpuPercent);
+        }
+        if (metrics.memoryUsage) {
+            const memPercent = (metrics.memoryUsage * 100).toFixed(1);
+            document.getElementById('mem-usage').textContent = `${memPercent} %`;
+        }
+    }
+    function initializeChart() {
+        if (cpuChartInstance) {
+            cpuChartInstance.data.labels = [];
+            cpuChartInstance.data.datasets[0].data = [];
+            cpuChartInstance.update();
+            return;
+        }
+
+        const ctx = document.getElementById('cpuChart').getContext('2d');
+        cpuChartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [], // Timestamps
+                datasets: [{
+                    label: 'Uso de CPU',
+                    data: [], // Valores
+                    borderColor: 'rgb(129, 140, 248)', // indigo-400
+                    backgroundColor: 'rgba(129, 140, 248, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { color: '#9CA3AF' } // gray-400
+                    },
+                    x: {
+                        ticks: { color: '#9CA3AF' }
+                    }
+                },
+                plugins: {
+                    legend: { labels: { color: '#D1D5DB' } } // gray-300
+                }
+            }
+        });
+    }
+
+    function addDataToChart(chart, label, data) {
+        chart.data.labels.push(label.toLocaleTimeString());
+        chart.data.datasets[0].data.push(data);
+        if (chart.data.labels.length > 30) {
+            chart.data.labels.shift();
+            chart.data.datasets[0].data.shift();
+        }
+        chart.update('none'); // Atualiza sem animação
+    }
+    async function loadServidores() {
+        const tableBody = document.getElementById('server-list-body');
+        tableBody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-gray-400">Carregando servidores...</td></tr>';
+
+        try {
+            await new Promise(r => setTimeout(r, 1000)); // Simula delay de rede
+            const servidores = [
+                { nome: "prod-db-01", ip: "10.0.1.10", localizacao: "São Paulo", ativo: true },
+                { nome: "web-app-02", ip: "10.0.1.20", localizacao: "Rio de Janeiro", ativo: true },
+                { nome: "backup-01", ip: "10.0.2.50", localizacao: "São Paulo", ativo: false }
+            ];
+            tableBody.innerHTML = '';
+
+            if (servidores.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-gray-400">Nenhum servidor encontrado.</td></tr>';
+                return;
+            }
+
+            servidores.forEach(server => {
+                const row = `
+                        <tr class="hover:bg-gray-700">
+                            <td class="p-4 font-medium">${server.nome}</td>
+                            <td class="p-4">${server.ip}</td>
+                            <td class="p-4">${server.localizacao}</td>
+                            <td class="p-4">
+                                ${server.ativo
+                    ? '<span class="px-3 py-1 text-xs font-medium rounded-full bg-green-900 text-green-300">Ativo</span>'
+                    : '<span class="px-3 py-1 text-xs font-medium rounded-full bg-red-900 text-red-300">Inativo</span>'
+                }
+                            </td>
+                        </tr>
+                    `;
+                tableBody.innerHTML += row;
+            });
+
+        } catch (error) {
+            console.error("Falha ao carregar servidores:", error);
+            tableBody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-red-400">Falha ao carregar servidores. Tente novamente mais tarde.</td></tr>`;
+        }
+    }
+
+    async function loadChamados() {
+        const tableBody = document.getElementById('chamados-list-body');
+        tableBody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-gray-400">Carregando chamados...</td></tr>';
+
+        try {
+            await new Promise(r => setTimeout(r, 800)); // Simula delay de rede
+            const chamados = [
+                { ticket: "HD-2025-015", assunto: "Impressora não funciona", data: "2025-11-06 10:30", status: "Em Atendimento" },
+                { ticket: "HD-2025-014", assunto: "Notebook lento", data: "2025-11-05 14:00", status: "Aguardando Peça" },
+                { ticket: "HD-2025-012", assunto: "Acesso à pasta 'Financeiro'", data: "2025-11-04 09:15", status: "Concluído" }
+            ];
+            tableBody.innerHTML = '';
+            if (chamados.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-gray-400">Nenhum chamado encontrado.</td></tr>';
+                return;
+            }
+
+            chamados.forEach(chamado => {
+                let statusClass = '';
+                switch (chamado.status) {
+                    case 'Em Atendimento': statusClass = 'bg-yellow-900 text-yellow-300'; break;
+                    case 'Aguardando Peça': statusClass = 'bg-blue-900 text-blue-300'; break;
+                    case 'Concluído': statusClass = 'bg-green-900 text-green-300'; break;
+                    default: statusClass = 'bg-gray-700 text-gray-300';
+                }
+
+                const row = `
+                        <tr class="hover:bg-gray-700">
+                            <td class="p-4 font-medium">${chamado.ticket}</td>
+                            <td class="p-4">${chamado.assunto}</td>
+                            <td class="p-4">${chamado.data}</td>
+                            <td class="p-4">
+                                <span class="px-3 py-1 text-xs font-medium rounded-full ${statusClass}">
+                                    ${chamado.status}
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                tableBody.innerHTML += row;
+            });
+
+        } catch (error) {
+            console.error("Falha ao carregar chamados:", error);
+            tableBody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-red-400">Falha ao carregar chamados.</td></tr>`;
+        }
+    }
+    async function loadLogs() {
+        const tableBody = document.getElementById('logs-list-body');
+        tableBody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-gray-400">Carregando logs...</td></tr>';
+
+        try {
+            await new Promise(r => setTimeout(r, 1200)); // Simula delay de rede
+            const logs = [
+                { data: "2025-11-06 16:30:01", usuario: "pedro.souza", acao: "Login bem-sucedido", ip: "189.12.33.1" },
+                { data: "2025-11-06 14:15:22", usuario: "pedro.souza", acao: "Consulta 'Meus Servidores'", ip: "189.12.33.1" },
+                { data: "2025-11-06 10:30:45", usuario: "pedro.souza", acao: "Abertura de chamado 'HD-2025-015'", ip: "189.12.33.1" },
+                { data: "2025-11-05 17:01:00", usuario: "admin.sistema", acao: "Falha de login (senha inválida)", ip: "200.1.50.10" }
+            ];
+            tableBody.innerHTML = '';
+            if (logs.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-gray-400">Nenhum log encontrado.</td></tr>';
+                return;
+            }
+
+            logs.forEach(log => {
+                const isFailure = log.acao.toLowerCase().includes('falha');
+                const actionClass = isFailure ? 'text-red-400 font-medium' : '';
+
+                const row = `
+                        <tr class="hover:bg-gray-700">
+                            <td class="p-4">${log.data}</td>
+                            <td class="p-4">${log.usuario}</td>
+                            <td class="p-4 ${actionClass}">${log.acao}</td>
+                            <td class="p-4 font-mono text-sm">${log.ip}</td>
+                        </tr>
+                    `;
+                tableBody.innerHTML += row;
+            });
+
+        } catch (error) {
+            console.error("Falha ao carregar logs:", error);
+            tableBody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-red-400">Falha ao carregar logs.</td></tr>`;
+        }
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        handleNavigation('home');
+    });
+
+</script>
+<style>
+    .card {
+        background-color: #1F2937; /* gray-800 */
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        display: block;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(129, 140, 248, 0.2); /* Sombra indigo */
+    }
+    .card i[data-lucide] {
+        width: 32px;
+        height: 32px;
+    }
+</style>
+</body>
+</html>
